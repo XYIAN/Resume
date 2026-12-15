@@ -14,15 +14,19 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Refuse a tag that is not on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - name: Install pandoc, fonts and Pango
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pandoc fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
+          sudo apt-get install -y --no-install-recommends pandoc fonts-liberation libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - name: Install Python packages
         run: pip install -r requirements.txt
       - name: Build
@@ -33,4 +37,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/Kyle-Dilbeck-Resume.pdf --title "Resume $TAG" --generate-notes
+        run: gh release create "$TAG" dist/Kyle-Dilbeck-Resume.pdf --verify-tag --title "Resume $TAG" --generate-notes
