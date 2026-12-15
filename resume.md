@@ -29,7 +29,11 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 
 [Jun 2025 to present]{.dates}
 
-- *PLACEHOLDER: details of this role are being written and will be added in a later change.*
+- Lead developer of the internal operations platform on a five-person team: React/TypeScript SPA, C#/.NET Azure Functions API, EF Core on PostgreSQL, shared NuGet libraries and Terraform-managed Azure infrastructure.
+- Designed and run the team's AI-agent engineering workflow: parallel coding agents working under written standards, required CI checks, code review and staged promotion from development to production.
+- Rebuilt how settlement websites are delivered, replacing a single legacy repository with a branch per site by 100+ clean per-site repositories created from a standard template with build, lint and release automation.
+- Built the office TV dashboards (Next.js, React) that show live delivery data from Jira and GitHub on seven screens, with device pairing and CI guards that block personal data from shipping.
+- Wrote the team's engineering standards and architecture documentation and automated Jira reporting into Slack.
 
 ### Founder and Sr. Software Engineer, XYIAN Software {.job}
 
@@ -93,4 +97,4 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 
 ## Education
 
-**B.S. Computer Science, Software Engineering**, California State University, Monterey Bay, 2021
+**B.S. Computer Science, Software Engineering**, California State University, Monterey Bay, May 2021
