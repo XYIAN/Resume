@@ -1,18 +1,52 @@
+# Kyle Dilbeck: resume
 
+My resume, kept as source. `resume.md` is the only place the content lives; CI renders it into a
+two-page PDF and an HTML page.
 
-# Kyle Dilbeck's Resume 
-In this folder you can find or download my most recent resume or see resumes from the past. 
-- Currently vailable for full tine positions or contracts [ UPDATED: Jan 2025 ]
-- Full Stack or Front-End focus preferred
-- React, NextJs, Typescript and Python expert
-- Capable and Demonstrated history of leadership and project management roles
-
-### Looking to Connect or Learn More?
-
-- [Schedule a call or interview](https://kyledilbeck.com/booking) 
+- **Download the current PDF:** [Kyle-Dilbeck-Resume.pdf](https://github.com/XYIAN/Resume/releases/latest/download/Kyle-Dilbeck-Resume.pdf)
+  (available once the first release is published)
+- [kyledilbeck.com](https://kyledilbeck.com): portfolio, work history and contact
+- [Schedule a call](https://kyledilbeck.com/booking)
 - [LinkedIn](https://linkedin.com/in/kxdilbeck)
-- [Kyle Dilbeck Portfolio (personal site)](https://kyledilbeck.com) contains detailed work history, resume download, booking, contact info and more. 
-- [Instagram](https://instagram.com/softwarekyle)
 
+## How it works
 
-![headshot - 1](https://github.com/user-attachments/assets/a4c77872-b5e3-4b45-8f2d-d5ef33e21895)
+| File | Purpose |
+|---|---|
+| `resume.md` | The content. Contact details are in the front matter at the top. |
+| `template.html`, `resume.css` | Page layout and the print and screen styles. |
+| `Makefile` | `make pdf` builds `dist/Kyle-Dilbeck-Resume.pdf` and `dist/resume.html`. |
+| `scripts/check.py` | Fails the build unless the PDF is exactly two pages and its contact details and metadata match the front matter. |
+| `.github/workflows/build.yml` | Builds and checks every pull request and every push to `main`; the PDF is attached to the run as an artifact. |
+| `.github/workflows/release.yml` | A tag publishes the PDF as a GitHub Release. |
+
+## Build it locally
+
+You need [pandoc](https://pandoc.org), Python 3 and, for identical line breaks, the Liberation Sans
+font (Arial or Helvetica gives the same metrics).
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+make pdf
+```
+
+```bash
+make check
+```
+
+On macOS, `brew install pandoc weasyprint` plus `pip install pypdf` works as well.
+
+## Release
+
+Tag `main` with the year and month, for example `v2026.12` (`v2026.12.1` for a second release in the
+same month). The release workflow rebuilds the PDF, refuses to publish if `resume.md` still contains a
+`PLACEHOLDER` line, and attaches `Kyle-Dilbeck-Resume.pdf` to a new Release. The download link above
+always points at the newest one.
+
+## Older resumes
+
+The PDF resumes from 2024 and 2025 that used to live here were removed when the repo moved to this
+build. They remain in the git history.
