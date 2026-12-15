@@ -1,0 +1,36 @@
+name: Release resume
+
+# A tag such as v2026.12 (or v2026.12.1 for a second release in a month) builds the PDF and
+# attaches it to a GitHub Release. The newest one is always at
+# https://github.com/XYIAN/Resume/releases/latest/download/Kyle-Dilbeck-Resume.pdf
+on:
+  push:
+    tags: ["v[0-9][0-9][0-9][0-9].[0-9][0-9]*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pandoc, fonts and Pango
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Build
+        run: make pdf
+      - name: Check for release (fails on a placeholder)
+        run: make release-check
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/Kyle-Dilbeck-Resume.pdf --title "Resume $TAG" --generate-notes

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$name$ - Resume</title>
+<meta name="author" content="$name$">
+<meta name="description" content="Resume of $name$, $headline$">
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+<header>
+<h1>$name$</h1>
+<p class="headline">$headline$</p>
+<p class="contact">
+<a href="mailto:$email$">$email$</a>
+$if(phone)$<span>$phone$</span>$endif$
+<a href="https://$website$">$website$</a>
+<a href="https://$linkedin$">$linkedin$</a>
+<a href="https://$github$">$github$</a>
+</p>
+</header>
+<main>
+$body$
+</main>
+</body>
+</html>
