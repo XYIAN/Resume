@@ -31,16 +31,16 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 
 - *PLACEHOLDER: details of this role are being written and will be added in a later change.*
 
-### Lead Developer, XYIAN Software {.job}
+### Founder and Sr. Software Engineer, XYIAN Software {.job}
 
-[Jan 2024 to present · Remote]{.dates}
+[Jan 2024 to present · Remote · technical advisor since Jun 2025]{.dates}
 
-- Lead teams of two to five from concept to release, owning project goals, client communication and
+- Led teams of two to five from concept to release, owning project goals, client communication and
   hands-on code review.
 - Shipped 12 Next.js 14 and 15 web applications single-handed, with Django and FastAPI back ends, and
   upgraded every existing application to Python 3, Next.js 15 and React 19.
 - Built a custom TypeScript UI component library with a full wiki, reused across client projects.
-- Deliver and maintain private SaaS products for payments, analytics, real-time dashboards and
+- Delivered and maintained private SaaS products for payments, analytics, real-time dashboards and
   productivity, with GitHub Actions pipelines for automated testing and deployment.
 
 ### Sr. Software Developer, Yamaha Motor (contract) {.job}
@@ -66,9 +66,9 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 - Managed an internal development team and automated repetitive work for finance and customer support.
 - Presented progress and user analytics to the CEO and COO weekly and to the board.
 
-### Full-Stack Developer, Ikaun via Neudesic (contract) {.job}
+### Full-Stack Developer, Ikaun (contract) {.job}
 
-[Nov 2021 to Jul 2022 · Remote]{.dates}
+[May 2021 to Jul 2022 · Remote]{.dates}
 
 - Delivered more than 30 features across React, React Native and .NET for a data-processing start-up.
 - Shipped a .NET web application with a React front end and migrated older applications from .NET
@@ -77,12 +77,12 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 
 ### Python Developer, Media Capital (contract) {.job}
 
-[Dec 2020 to May 2021]{.dates}
+[Dec 2020 to May 2021 · Remote]{.dates}
 
 - Built a Python and Flask system that tested high-traffic web features automatically, with a React
   dashboard for real-time monitoring and control.
 
-### Software Developer, D&D Construction & Management {.job}
+### Associate Software Engineer, D&D Construction & Management {.job}
 
 [Jan 2016 to Dec 2020 · On-site]{.dates}
 
@@ -93,4 +93,4 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 
 ## Education
 
-**B.S. Computer Science, Software Engineering**, California State University, Monterey Bay, May 2020
+**B.S. Computer Science, Software Engineering**, California State University, Monterey Bay, 2021
