@@ -35,7 +35,7 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 - Built the office TV dashboards (Next.js, React) that show live delivery data from Jira and GitHub on seven screens, with device pairing and CI guards that block personal data from shipping.
 - Wrote the team's engineering standards and architecture documentation and automated Jira reporting into Slack.
 
-### Founder and Sr. Software Engineer, XYIAN Software {.job}
+### Founder & Tech Consultant, XYIAN Software {.job}
 
 [Jan 2024 to present · Remote · technical advisor since Jun 2025]{.dates}
 
