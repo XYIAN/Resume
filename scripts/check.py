@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Check the built resume PDF against resume.md.
 
-Fails when the PDF is not exactly two pages, when the name, email or phone from the front
-matter is missing from it, when it shows any other phone number, or when its author metadata
-is wrong. With --release it also fails while the source still holds a PLACEHOLDER line.
+Fails when the PDF does not have the expected number of pages (--pages, two by default), when
+the name, email or phone from the front matter is missing from it, when it shows any other
+phone number, or when its author metadata is wrong. With --release it also fails while the
+source still holds a PLACEHOLDER line.
+
+With --within FULL.pdf it also fails when the PDF shows a line of text that FULL.pdf does not
+have. This is the rule for the one-page resume: everything on it is also on the full one.
+Lines are compared with all white space removed, so it does not matter where a line wraps.
 
 The front matter is read as plain `key: value` lines (optionally quoted), not as full YAML.
 """
@@ -14,6 +19,8 @@ import sys
 from pypdf import PdfReader
 
 PAGES = 2
+# Marks that WeasyPrint draws rather than text of the resume: list bullets.
+MARKS = "•"
 # Separators between digit groups: none, space, dot, or any hyphen or dash.
 SEP = r"[\s.\-‐-―]{0,2}"
 PHONE = re.compile(r"(?<!\d)\(?\d{3}\)?" + SEP + r"\d{3}" + SEP + r"\d{4}(?!\d)")
@@ -21,6 +28,25 @@ PHONE = re.compile(r"(?<!\d)\(?\d{3}\)?" + SEP + r"\d{3}" + SEP + r"\d{4}(?!\d)"
 
 def last_ten(text):
     return re.sub(r"\D", "", text)[-10:]
+
+
+def pdf_lines(reader):
+    """Return the text lines of every page."""
+    lines = []
+    for page in reader.pages:
+        lines.extend((page.extract_text() or "").splitlines())
+    return lines
+
+
+def squash(text):
+    """Drop white space and drawn marks, so that text compares the same however it wraps."""
+    return re.sub(r"\s+", "", text.replace("\u00a0", " ")).translate({ord(mark): None for mark in MARKS})
+
+
+def lines_not_within(reader, full_reader):
+    """Return the lines of one PDF that do not appear, as running text, in the other."""
+    full = squash(" ".join(pdf_lines(full_reader)))
+    return [line.strip() for line in pdf_lines(reader) if squash(line) and squash(line) not in full]
 
 
 def front_matter(source):
@@ -44,6 +70,8 @@ def front_matter(source):
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--release", action="store_true", help="also fail on a PLACEHOLDER line")
+    parser.add_argument("--pages", type=int, default=PAGES, help="expected page count (default 2)")
+    parser.add_argument("--within", metavar="FULL.pdf", help="every line must also be in this PDF")
     parser.add_argument("pdf")
     parser.add_argument("source")
     args = parser.parse_args(argv)
@@ -56,8 +84,12 @@ def main(argv):
     text = text.replace(" ", " ")
     errors = []
 
-    if len(reader.pages) != PAGES:
-        errors.append(f"PDF has {len(reader.pages)} pages; it must have exactly {PAGES}")
+    if len(reader.pages) != args.pages:
+        errors.append(f"PDF has {len(reader.pages)} pages; it must have exactly {args.pages}")
+
+    if args.within:
+        for line in lines_not_within(reader, PdfReader(args.within)):
+            errors.append(f"the line {line!r} is not in {args.within}")
 
     allowed = last_ten(fields.get("phone", ""))
     found = {last_ten(match) for match in PHONE.findall(text)}
@@ -89,7 +121,8 @@ def main(argv):
         print(f"error: {error}")
     if errors:
         return 1
-    print(f"ok: {PAGES} pages; name, email, phone and author match resume.md")
+    within = f"; every line is also in {args.within}" if args.within else ""
+    print(f"ok: {args.pages} pages; name, email, phone and author match resume.md{within}")
     return 0
 
 

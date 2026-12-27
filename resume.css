@@ -24,6 +24,15 @@ p { margin: 0 0 3pt; }
 ul { margin: 2pt 0 0; padding-left: 13pt; }
 li { margin-bottom: 1.5pt; break-inside: avoid; }
 
+/* The one-page version (body class "one-page", set by the Makefile). Earlier jobs are one line each,
+   and the page is set slightly tighter so that three full jobs fit. */
+.earlier { margin-top: 7pt; }
+.earlier p { margin: 0 0 1.5pt; }
+.when { color: var(--muted); font-size: 9.2pt; margin-left: 5pt; }
+@page one-page { margin: 0.45in 0.65in; }
+.one-page { page: one-page; font-size: 9.7pt; line-height: 1.28; }
+.one-page h2 { margin-top: 8pt; }
+
 @media screen {
   body { max-width: 8.5in; margin: 0 auto; padding: 0.5in 0.65in; }
 }
