@@ -6,7 +6,7 @@ two PDFs, and the repo keeps one resume per year as a history.
 | Version | What it is | Download |
 |---|---|---|
 | Full | Two pages, every job with its details. | [Kyle-Dilbeck-Resume.pdf](https://github.com/XYIAN/Resume/releases/latest/download/Kyle-Dilbeck-Resume.pdf) |
-| One page | The three most recent jobs in full, earlier jobs as one line each. | [Kyle-Dilbeck-Resume-One-Page.pdf](https://github.com/XYIAN/Resume/releases/latest/download/Kyle-Dilbeck-Resume-One-Page.pdf) (from the first release after `v2026.12.2`) |
+| One page | The three most recent jobs in full, earlier jobs as one line each. | [Kyle-Dilbeck-Resume-One-Page.pdf](https://github.com/XYIAN/Resume/releases/latest/download/Kyle-Dilbeck-Resume-One-Page.pdf) |
 | By year | One resume for each year since 2024. | [history/](history/README.md) |
 
 - [kyledilbeck.com](https://kyledilbeck.com): portfolio, work history and contact
