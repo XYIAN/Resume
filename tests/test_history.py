@@ -13,6 +13,11 @@ HISTORY = ROOT / "history"
 ROW = re.compile(r"^\|\s*(?P<year>\d{4})\s*\|\s*\[(?P<file>[^\]]+)\]\((?P<link>[^)]+)\)\s*\|.*\|\s*`(?P<sha>[0-9a-f]{64})`\s*\|\s*$")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 FIRST_YEAR = 2024
+# Contact details a history file may show besides those in resume.md today. When the phone
+# number or the email address in resume.md changes, put the old one here, so that the files
+# of the years that showed it stay unchanged.
+KEPT_PHONES = set()
+KEPT_EMAILS = set()
 
 
 def rows():
@@ -29,7 +34,17 @@ def pdfs():
 
 
 def pdf_text(path):
-    return " ".join(page.extract_text() or "" for page in PdfReader(path).pages)
+    """The visible text, the link targets and the metadata values of a PDF, as one string."""
+    reader = PdfReader(path)
+    parts = [page.extract_text() or "" for page in reader.pages]
+    for page in reader.pages:
+        for annotation in page.get("/Annots") or []:
+            action = annotation.get_object().get("/A") or {}
+            parts.append(str(action.get("/URI", "")))
+    parts.extend(str(value) for value in (reader.metadata or {}).values())
+    if reader.xmp_metadata is not None:
+        parts.append(reader.xmp_metadata.stream.get_data().decode("utf-8", "replace"))
+    return " ".join(parts)
 
 
 def test_the_table_has_a_row_per_year_without_gaps():
@@ -57,9 +72,9 @@ def test_no_other_phone_number_or_email(path):
     fields = front_matter()
     text = pdf_text(path)
     phones = {check.last_ten(match) for match in check.PHONE.findall(text)}
-    assert phones <= {check.last_ten(fields["phone"])}
+    assert phones <= {check.last_ten(fields["phone"])} | KEPT_PHONES
     emails = {match.lower() for match in EMAIL.findall(text)}
-    assert emails <= {fields["email"].lower()}
+    assert emails <= {fields["email"].lower()} | KEPT_EMAILS
 
 
 @pytest.mark.parametrize("path", pdfs(), ids=lambda path: path.name)
@@ -72,8 +87,15 @@ def test_no_recommendation_letter(path):
 @pytest.mark.parametrize("path", pdfs(), ids=lambda path: path.name)
 def test_metadata_names_nobody_else(path):
     metadata = PdfReader(path).metadata
-    author = (metadata.author if metadata else None) or ""
-    assert author in ("", front_matter()["name"])
+    name = front_matter()["name"]
+    for key in ("/Author", "/Creator", "/Title", "/Subject", "/Keywords"):
+        value = str((metadata or {}).get(key, ""))
+        if key == "/Author":
+            assert value in ("", name), f"{key} is {value!r}"
+        elif key == "/Creator":
+            assert value == "", f"{key} is {value!r}"
+        else:
+            assert value == "" or name in value, f"{key} is {value!r}"
 
 
 def test_there_is_a_pdf_to_check():

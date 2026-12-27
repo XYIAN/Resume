@@ -7,8 +7,10 @@ phone number, or when its author metadata is wrong. With --release it also fails
 source still holds a PLACEHOLDER line.
 
 With --within FULL.pdf it also fails when the PDF shows a line of text that FULL.pdf does not
-have. This is the rule for the one-page resume: everything on it is also on the full one.
-Lines are compared with all white space removed, so it does not matter where a line wraps.
+have, or has in a different order. This is the rule for the one-page resume: everything on
+it is also on the full one, in the same order. Lines are compared with all white space
+removed, so it does not matter where a line wraps. It compares visible text only: a line cut
+short would still pass, so the one-page resume must come from scripts/short.py, not by hand.
 
 The front matter is read as plain `key: value` lines (optionally quoted), not as full YAML.
 """
@@ -44,9 +46,23 @@ def squash(text):
 
 
 def lines_not_within(reader, full_reader):
-    """Return the lines of one PDF that do not appear, as running text, in the other."""
+    """Return the lines of one PDF that do not appear, as running text and in the same order, in the other.
+
+    Each line is looked for after the place where the previous line was found, so text that is
+    moved under another heading is reported, not only text that is new.
+    """
     full = squash(" ".join(pdf_lines(full_reader)))
-    return [line.strip() for line in pdf_lines(reader) if squash(line) and squash(line) not in full]
+    missing, position = [], 0
+    for line in pdf_lines(reader):
+        wanted = squash(line)
+        if not wanted:
+            continue
+        found = full.find(wanted, position)
+        if found < 0:
+            missing.append(line.strip())
+        else:
+            position = found + len(wanted)
+    return missing
 
 
 def front_matter(source):
@@ -89,7 +105,7 @@ def main(argv):
 
     if args.within:
         for line in lines_not_within(reader, PdfReader(args.within)):
-            errors.append(f"the line {line!r} is not in {args.within}")
+            errors.append(f"the line {line!r} is not in {args.within}, or not in the same order")
 
     allowed = last_ten(fields.get("phone", ""))
     found = {last_ten(match) for match in PHONE.findall(text)}

@@ -5,7 +5,8 @@ The short resume has no text of its own. Everything in it is copied from resume.
 
 - the front matter, the summary, the skills and the education are copied unchanged;
 - the first `short_full_jobs` jobs (a number in the front matter) are copied in full,
-  except list items written as `- [text]{.full-only}`, which appear on the full resume only;
+  except list items written as `- [text]{.full-only}`, which appear on the full resume only
+  (the whole item, with no other brackets in it; any other use of the marker is an error);
 - every later job becomes one line: its heading text and its dates.
 
 A job is a `### Title, Employer {.job}` heading followed by a `[dates]{.dates}` line.
@@ -15,7 +16,7 @@ import sys
 
 JOB = re.compile(r"^###\s+(?P<title>.+?)\s*\{\.job\}\s*$")
 DATES = re.compile(r"^\[(?P<dates>.+)\]\{\.dates\}\s*$")
-FULL_ONLY = re.compile(r"\]\{\.full-only\}\s*$")
+FULL_ONLY = re.compile(r"- \[[^\[\]]*\]\{\.full-only\}")
 SETTING = "short_full_jobs"
 
 
@@ -60,7 +61,7 @@ def list_items(lines):
 def drop_full_only(lines):
     kept = []
     for group in list_items(lines):
-        if group[0].startswith("- [") and FULL_ONLY.search(group[-1]):
+        if FULL_ONLY.fullmatch(" ".join(line.strip() for line in group)):
             continue
         kept.extend(group)
     return kept
@@ -90,6 +91,8 @@ def shorten(source):
     out, earlier, seen = list(front), [], 0
     for block in blocks:
         match = JOB.match(block[0]) if block else None
+        if block and not match and block[0].startswith("### ") and ".job" in block[0]:
+            raise SourceError(f"job heading not understood, write it as '### Title {{.job}}': {block[0]}")
         if not match:
             if earlier:
                 out += ["::: {.earlier}"] + earlier + [":::", ""]
@@ -105,6 +108,12 @@ def shorten(source):
         out += ["::: {.earlier}"] + earlier + [":::", ""]
     if seen < full_jobs:
         raise SourceError(f"{SETTING} is {full_jobs} but resume.md has only {seen} jobs")
+    for line in out:
+        if "full-only" in line:
+            raise SourceError(
+                "a {.full-only} marker was not understood; write the whole list item as "
+                f"'- [text]{{.full-only}}', inside a job that is shown in full: {line.strip()}"
+            )
     return "\n".join(out) + "\n"
 
 

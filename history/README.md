@@ -5,7 +5,7 @@ as a [release](https://github.com/XYIAN/Resume/releases/latest).
 
 | Year | File | Where it came from | SHA-256 |
 |---|---|---|---|
-| 2024 | [Kyle-Dilbeck-Resume-2024.pdf](Kyle-Dilbeck-Resume-2024.pdf) | `KyleDilbeck_Resume_2024_October.pdf` as of commit `f887a62^` in this repo. Pages 1 to 3 of 4. Taken out: the recommendation letter (page 4) and the line and arrow pointing at it, the phone number and email address of that time, the file's metadata. | `eeac8a62d061a99281b5d6ee8d8c19b0e6deaa770a0913ea71510a1e79ac4a84` |
+| 2024 | [Kyle-Dilbeck-Resume-2024.pdf](Kyle-Dilbeck-Resume-2024.pdf) | `KyleDilbeck_Resume_2024_October.pdf` as of commit `f887a62^` in this repo. Pages 1 to 3 of 4. Taken out: the recommendation letter (page 4) and the line and arrow pointing at it, the phone number and email address of that time with their links (a link to kyledilbeck.com that lay over them went with them), the file's metadata. | `eeac8a62d061a99281b5d6ee8d8c19b0e6deaa770a0913ea71510a1e79ac4a84` |
 | 2025 | [Kyle-Dilbeck-Resume-2025.pdf](Kyle-Dilbeck-Resume-2025.pdf) | `KyleDilbeck_Resume_2025_May.pdf` as of commit `f887a62^` in this repo. Pages 1 to 5 of 7. Taken out: an empty page (6), the recommendation letter (page 7), the file's metadata. | `6d893c817f9aa034cb40aef1873b81b9ae71964f2fe0155257388984991f2abc` |
 | 2026 | [Kyle-Dilbeck-Resume-2026.pdf](Kyle-Dilbeck-Resume-2026.pdf) | Release [`v2026.12.2`](https://github.com/XYIAN/Resume/releases/tag/v2026.12.2), `Kyle-Dilbeck-Resume.pdf`, unchanged. | `5d0a5190219ac3c4a83b783bd657848fb2500fc421e12399cfc70fd939ba55b4` |
 

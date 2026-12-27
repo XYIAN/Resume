@@ -66,3 +66,11 @@ def test_within_ignores_where_lines_wrap(make_pdf, source, capsys):
     short_pdf = make_pdf("short", [HEADER + [sentence.strip()]])
     code, out = run(capsys, "--pages", "1", "--within", full, short_pdf, source)
     assert code == 0, out
+
+
+def test_within_fails_when_a_line_is_moved(make_pdf, source, capsys):
+    full = make_pdf("full", [HEADER + ["Job one", "Led the team.", "Job two", "Wrote the docs."], ["More"]])
+    short_pdf = make_pdf("short", [HEADER + ["Job one", "Wrote the docs.", "Job two", "Led the team."]])
+    code, out = run(capsys, "--pages", "1", "--within", full, short_pdf, source)
+    assert code == 1
+    assert "not in the same order" in out

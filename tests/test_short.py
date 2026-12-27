@@ -114,3 +114,28 @@ def test_asking_for_more_full_jobs_than_exist_is_an_error():
 def test_a_job_without_dates_is_an_error():
     with pytest.raises(short.SourceError, match="Delta"):
         short.shorten(SOURCE.replace("[2019 to 2020 · On-site]{.dates}\n", ""))
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        "* [Alpha star bullet.]{.full-only}",
+        "- [Alpha bullet.]{.full-only}.",
+        "- [Alpha bullet.]{.full-only .other}",
+        "- See [a link](https://example.com) and [more]{.full-only}",
+    ],
+)
+def test_a_marker_that_is_not_understood_is_an_error(item):
+    with pytest.raises(short.SourceError, match="full-only"):
+        short.shorten(SOURCE.replace("- Alpha bullet three.", item))
+
+
+def test_a_marker_in_a_one_line_job_is_fine():
+    out = short.shorten(SOURCE.replace("- Gamma bullet two.", "- [Gamma bullet two.]{.full-only}"))
+    assert "full-only" not in out
+
+
+@pytest.mark.parametrize("heading", ["### Lead, Alpha {.job #alpha}", "### Lead, Alpha {#alpha .job}"])
+def test_a_job_heading_with_other_attributes_is_an_error(heading):
+    with pytest.raises(short.SourceError, match="job heading"):
+        short.shorten(SOURCE.replace("### Lead, Alpha {.job}", heading))
