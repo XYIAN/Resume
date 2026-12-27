@@ -34,7 +34,7 @@ def pdf_lines(reader):
     """Return the text lines of every page."""
     lines = []
     for page in reader.pages:
-        lines.extend((page.extract_text() or "").splitlines())
+        lines.extend((page.extract_text() or "").replace("\u00a0", " ").splitlines())
     return lines
 
 
