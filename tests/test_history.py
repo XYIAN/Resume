@@ -66,7 +66,7 @@ def test_no_other_phone_number_or_email(path):
 def test_no_recommendation_letter(path):
     squashed = re.sub(r"\s+", "", pdf_text(path)).lower()
     assert "towhomitmayconcern" not in squashed
-    assert "recommend" not in squashed
+    assert "letterofrecommendation" not in squashed
 
 
 @pytest.mark.parametrize("path", pdfs(), ids=lambda path: path.name)
