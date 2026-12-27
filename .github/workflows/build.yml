@@ -25,13 +25,17 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build
         run: make pdf
-      - name: Check (2 pages, contact details, metadata)
+      - name: Check both PDFs (page counts, contact details, metadata, short within full)
         run: make check
+      - name: Test the scripts and the history
+        run: make test
       - uses: actions/upload-artifact@v7
         with:
           name: resume
           path: |
             dist/Kyle-Dilbeck-Resume.pdf
+            dist/Kyle-Dilbeck-Resume-One-Page.pdf
             dist/resume.html
+            dist/resume-one-page.html
             dist/resume.css
           if-no-files-found: error

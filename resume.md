@@ -6,6 +6,7 @@ phone: (714) 798-3048
 website: kyledilbeck.com
 linkedin: linkedin.com/in/kxdilbeck
 github: github.com/XYIAN
+short_full_jobs: 3
 ---
 
 ## Summary
@@ -33,7 +34,7 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
 - Designed and run the team's AI-agent engineering workflow: parallel coding agents working under written standards, required CI checks, code review and staged promotion from development to production.
 - Rebuilt how settlement websites are delivered, replacing a single legacy repository with a branch per site by 100+ clean per-site repositories created from a standard template with build, lint and release automation.
 - Built the office TV dashboards (Next.js, React) that show live delivery data from Jira and GitHub on seven screens, with device pairing and CI guards that block personal data from shipping.
-- Wrote the team's engineering standards and architecture documentation and automated Jira reporting into Slack.
+- [Wrote the team's engineering standards and architecture documentation and automated Jira reporting into Slack.]{.full-only}
 
 ### Founder & Tech Consultant, XYIAN Software {.job}
 
@@ -43,7 +44,7 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
   hands-on code review.
 - Shipped 12 Next.js 14 and 15 web applications single-handed, with Django and FastAPI back ends, and
   upgraded every existing application to Python 3, Next.js 15 and React 19.
-- Built a custom TypeScript UI component library with a full wiki, reused across client projects.
+- [Built a custom TypeScript UI component library with a full wiki, reused across client projects.]{.full-only}
 - Delivered and maintained private SaaS products for payments, analytics, real-time dashboards and
   productivity, with GitHub Actions pipelines for automated testing and deployment.
 
@@ -55,7 +56,7 @@ inherit them, and building AI-agent workflows that keep quality gates in place.
   with two other developers, then the USA release with twelve.
 - Built, tested and shipped more than 120 screens used by dealers worldwide, with the Java REST
   services behind them.
-- Moved eight large codebases from CVS to GitHub and designed the Git workflow the team adopted.
+- [Moved eight large codebases from CVS to GitHub and designed the Git workflow the team adopted.]{.full-only}
 - Created a TypeScript component library, snippet libraries and a set of VS Code extensions published
   to the Marketplace, and taught Ext JS developers React, Git and VS Code.
 
